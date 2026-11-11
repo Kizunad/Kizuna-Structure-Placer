@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "structure_placer_gametest",
+  "version": "1.0.0",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": [
+      "dev.kizuna.structureplacer.gametest.PlacementGameTest",
+      "dev.kizuna.structureplacer.gametest.SourceGameTest",
+      "dev.kizuna.structureplacer.gametest.JobGameTest"
+    ]
+  },
+  "depends": {
+    "structure_placer": "*"
+  }
+}

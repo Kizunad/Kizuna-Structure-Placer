@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:chest",
+    "minecraft:trapped_chest",
+    "#minecraft:copper_chests",
+    "minecraft:barrel",
+    "#minecraft:shulker_boxes"
+  ]
+}

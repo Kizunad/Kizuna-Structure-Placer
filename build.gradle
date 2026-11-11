@@ -1,0 +1,55 @@
+plugins {
+    id 'base'
+    alias(libs.plugins.fabric.loom) apply false
+}
+
+subprojects {
+    apply plugin: 'net.fabricmc.fabric-loom'
+    group = 'dev.kizuna.structureplacer'
+    version = '0.1.0-SNAPSHOT'
+    base.archivesName = "kizuna-structure-placer-${project.name}"
+    repositories {
+        maven { url = 'https://maven.fabricmc.net/' }
+        maven { url = 'https://maven.wispforest.io/releases' }
+        // owo 0.13 依赖的 kdl4j 只发布在 JitPack；BS3D 客户端传递依赖 owo。
+        maven { url = 'https://jitpack.io' }
+        mavenCentral()
+    }
+    java {
+        sourceCompatibility = JavaVersion.toVersion(libs.versions.java.get())
+        targetCompatibility = JavaVersion.toVersion(libs.versions.java.get())
+        withSourcesJar()
+    }
+    tasks.withType(JavaCompile).configureEach {
+        options.release = libs.versions.java.get().toInteger()
+        options.encoding = 'UTF-8'
+    }
+    tasks.withType(JavaExec).configureEach {
+        javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(libs.versions.java.get()) }
+    }
+    dependencies {
+        // 26.x 不混淆：直接用官方名编译，没有映射，模组依赖也不经重映射。
+        minecraft libs.minecraft
+        implementation libs.fabric.loader
+        implementation libs.fabric.api
+        // BS3D 的存档与容器内容是 Protobuf 消息，读快照要用到生成的消息类。
+        implementation libs.protobuf.java
+        // 配置文件是 TOML；专用服务器上没有 BS3D 客户端内嵌的解析库，由本模组自带，同版本由加载器去重。
+        implementation libs.tomlj
+        include libs.tomlj
+        implementation libs.antlr.runtime
+        include libs.antlr.runtime
+        testImplementation libs.junit.jupiter
+        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    }
+    sourceSets.main.java.srcDir rootProject.file('shared/src/main/java')
+    sourceSets.main.resources.srcDir rootProject.file('shared/src/main/resources')
+    test { useJUnitPlatform() }
+    processResources {
+        inputs.property 'version', project.version
+        filesMatching('fabric.mod.json') { expand version: project.version }
+    }
+    jar { from rootProject.file('LICENSE') }
+}
+tasks.named('build') { dependsOn ':client:build', ':server:build' }
+tasks.named('check') { dependsOn ':client:check', ':server:check' }

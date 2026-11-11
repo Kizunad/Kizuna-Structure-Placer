@@ -1,0 +1,49 @@
+dependencies {
+    // 组合工程按坐标替换为上游源码工程，直接取其普通 JAR，并随本仓先行构建。
+    implementation 'dev.kizuna.inventoryui:server'
+    implementation 'dev.kizuna.backpack3d:server'
+    testImplementation libs.fabric.junit
+}
+test { systemProperty 'fabric.side', 'server' }
+
+// 服务端 GameTest：真实世界、真实玩家对象和真实 BS3D 库存，测试夹具不进入生产 JAR。
+sourceSets.create('gametest') {
+    compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+}
+def gametestRun = providers.gradleProperty('placerTestRun').getOrElse('manual')
+loom {
+    mods {
+        structure_placer { sourceSet sourceSets.main }
+        structure_placer_gametest { sourceSet sourceSets.gametest }
+    }
+    runs {
+        gametest {
+            server()
+            source sourceSets.gametest
+            runDir "build/gametest/${gametestRun}"
+            vmArg '-Dfabric-api.gametest'
+            vmArg '-Dfabric-api.gametest.report-file=results/gametest.xml'
+        }
+    }
+}
+tasks.named('runGametest') {
+    doFirst {
+        // 不替用户接受 EULA：只从本机已接受的测试服务器复制；每轮用新目录，旧存档不影响结果。
+        def acceptedEula = providers.gradleProperty('placerTestEula')
+        if (!acceptedEula.isPresent()) {
+            throw new GradleException('请用 -PplacerTestEula 指向本机已接受的测试服务器 eula.txt')
+        }
+        def source = file(acceptedEula.get())
+        if (!source.isFile() || !source.readLines().contains('eula=true')) {
+            throw new GradleException('placerTestEula 必须是已有的 eula=true 文件')
+        }
+        def directory = file("build/gametest/${gametestRun}")
+        if (directory.exists()) {
+            throw new GradleException("运行目录已存在，请换一个 -PplacerTestRun：${directory}")
+        }
+        directory.mkdirs()
+        new File(directory, 'eula.txt').bytes = source.bytes
+        new File(directory, 'server.properties').text = 'online-mode=false\nspawn-protection=0\n'
+    }
+}

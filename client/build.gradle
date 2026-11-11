@@ -1,0 +1,48 @@
+// 单机内置服务器复用 server 的权威实现，客户端只加界面、虚影、HUD 和按键。
+sourceSets.main.java.srcDir rootProject.file('server/src/main/java')
+
+dependencies {
+    // 组合工程按坐标替换为上游源码工程，直接取其普通 JAR，并随本仓先行构建。
+    implementation 'dev.kizuna.inventoryui:kizuna-inventory-ui-framework'
+    implementation 'dev.kizuna.inventoryui:server'
+    implementation 'dev.kizuna.backpack3d:client'
+    implementation 'dev.kizuna.backpack3d:server'
+    implementation libs.owo
+}
+processResources {
+    from(rootProject.file('server/src/main/resources')) { exclude 'fabric.mod.json' }
+}
+
+// 真实客户端截图：Fabric client gametest，夹具源集不进入生产 JAR。
+// 开发运行装整套模组（含 Brewing），lv1、lv2 里的釜和炉才是真方块；装哪些仓由 Framework 的 assembly.json 定。
+apply from: new File(kizunaWorkspace.directory('framework'), 'scripts/full-assembly.gradle')
+sourceSets.create('clienttest') {
+    compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+}
+def clienttestRun = providers.gradleProperty('placerClientRun').getOrElse('manual')
+loom {
+    mods {
+        structure_placer { sourceSet sourceSets.main }
+        structure_placer_clienttest { sourceSet sourceSets.clienttest }
+    }
+    runs {
+        clientGametest {
+            client()
+            source sourceSets.clienttest
+            runDir "build/clienttest/${clienttestRun}"
+            vmArg '-Dfabric.client.gametest'
+            vmArg '-Dfabric.client.gametest.modid=structure_placer_clienttest'
+            programArgs '--width', '1280', '--height', '960'
+            programArgs '--username', 'PlacerTest'
+        }
+    }
+}
+tasks.named('runClientGametest') {
+    doFirst {
+        // 跳过首启无障碍引导，界面用中文，与用户实例一致。
+        def directory = file("build/clienttest/${clienttestRun}")
+        directory.mkdirs()
+        new File(directory, 'options.txt').text = 'onboardAccessibility:false\nguiScale:2\nlang:zh_cn\n'
+    }
+}

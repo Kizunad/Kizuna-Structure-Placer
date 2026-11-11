@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "structure_placer_clienttest",
+  "version": "0.1.0",
+  "name": "结构放置客户端截图",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": ["dev.kizuna.structureplacer.clienttest.PlacerScreenshots"]
+  },
+  "depends": {"fabric-api": "*", "structure_placer": "*", "meridian_brewing": "*"}
+}

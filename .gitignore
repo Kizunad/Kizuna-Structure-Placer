@@ -1,0 +1,8 @@
+.gradle/
+**/build/
+**/.fabric/
+run/
+*.log
+logs/
+.idea/
+*.iml

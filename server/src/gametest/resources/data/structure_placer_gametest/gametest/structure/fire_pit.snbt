@@ -1,0 +1,17 @@
+{
+    DataVersion: 4903,
+    size: [3, 2, 1],
+    data: [
+        {pos: [0, 0, 0], state: "minecraft:netherrack"},
+        {pos: [1, 0, 0], state: "minecraft:netherrack"},
+        {pos: [2, 0, 0], state: "minecraft:netherrack"},
+        {pos: [0, 1, 0], state: "minecraft:fire"},
+        {pos: [1, 1, 0], state: "minecraft:fire"},
+        {pos: [2, 1, 0], state: "minecraft:fire"}
+    ],
+    entities: [],
+    palette: [
+        "minecraft:netherrack",
+        "minecraft:fire"
+    ]
+}

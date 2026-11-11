@@ -1,0 +1,25 @@
+# 结构放置器配置。下面所有键都是注释掉的默认值：不写就用模组里的默认值，
+# 以后模组改了默认值也会跟着变。要改哪一项，去掉那一行的 # 再改数字。
+# 改完在游戏里执行 /reload 生效。
+
+# [matching]
+# default_mode = "stone"          # 新蓝图的匹配模式：exact（准确）| stone（石头）
+
+# [matching.stone_groups]
+# 在本模组标签之外按组加减方块。组名：stone_full stone_stairs stone_slabs stone_walls
+# wood_full wood_stairs wood_slabs wood_fences wood_fence_gates
+# add = { stone_full = ["minecraft:netherrack"] }
+# remove = { stone_full = ["minecraft:calcite"] }
+
+# [sources]
+# nearby_radius = 8               # 0..16，从附近多远的箱子里取料；0 表示不找附近容器
+
+# [placement]
+# blocks_per_tick = 16            # 1..256，每 tick 最多放几格
+# max_distance = 48               # 8..128，锚点和放置中玩家离结构的最远距离
+# pause_timeout_seconds = 60      # 10..600，暂停超过这么久就结束放置
+# max_template_blocks = 32768     # 结构的非空气方块数上限
+
+# [client]                        # 只在客户端本地生效
+# ghost_alpha = 0.45              # 0.1..1.0，虚影透明度
+# preview_reach = 32              # 4..128，准星多远以内显示虚影；不超过服务端的 max_distance

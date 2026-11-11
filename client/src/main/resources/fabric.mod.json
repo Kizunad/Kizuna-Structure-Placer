@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "structure_placer",
+  "version": "${version}",
+  "name": "Kizuna Structure Placer",
+  "description": "Places vanilla structure NBT in survival, taking blocks from the inventory, BS3D containers and nearby chests.",
+  "environment": "client",
+  "authors": [
+    "Kizunad"
+  ],
+  "license": "MIT",
+  "icon": "assets/structure_placer/icon.png",
+  "entrypoints": {
+    "main": [
+      "dev.kizuna.structureplacer.server.StructurePlacerServer"
+    ],
+    "client": [
+      "dev.kizuna.structureplacer.client.StructurePlacerClient"
+    ]
+  },
+  "depends": {
+    "java": ">=25",
+    "minecraft": "26.2",
+    "fabricloader": ">=0.20.1",
+    "fabric-api": ">=0.161.0+26.2",
+    "backpack_storage_3d": "0.1.0-SNAPSHOT"
+  },
+  "mixins": [
+    "structure_placer.mixins.json"
+  ]
+}
