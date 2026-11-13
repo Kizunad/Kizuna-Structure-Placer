@@ -1,6 +1,7 @@
 package dev.kizuna.structureplacer.client.screen;
 
 import dev.kizuna.structureplacer.client.ClientState;
+import dev.kizuna.structureplacer.shared.PlacerText;
 import dev.kizuna.structureplacer.shared.net.CancelPayload;
 import dev.kizuna.structureplacer.shared.net.ProgressPayload;
 import java.util.Optional;
@@ -58,7 +59,7 @@ public final class ProgressScreen extends PlacerScreen {
             return;
         }
         ProgressPayload current = progress.get();
-        graphics.text(font, Component.literal(current.template().toString()), left, y, TEXT, /* dropShadow */ false);
+        graphics.text(font, PlacerText.structure(current.template()), left, y, TEXT, /* dropShadow */ false);
         y += font.lineHeight + GAP;
         int barRight = panelRight() - INSET;
         graphics.fill(left, y, barRight, y + BAR_HEIGHT, BAR_TRACK);

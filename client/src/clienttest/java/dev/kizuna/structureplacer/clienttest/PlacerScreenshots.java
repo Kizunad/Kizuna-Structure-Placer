@@ -15,6 +15,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContex
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
@@ -38,6 +39,9 @@ public final class PlacerScreenshots implements FabricClientGameTest {
     private static final String SAVED_FILE = "minecraft/structure/potion-lv2.nbt";
     private static final String BUNDLED_LV2 = "/data/structure_placer_test/structure/potion-lv2.nbt";
     private static final String SEARCH = "potion";
+    /** Brewing 给三座药炉起的译名里都有这两个字；按译名搜只该剩下它们三个。 */
+    private static final String NAME_SEARCH = "药";
+    private static final int NAMED_FURNACES = 3;
     private static final String BLUEPRINT = "structure_placer:blueprint[structure_placer:blueprint="
             + "{template:\"" + LV2 + "\",rotation:\"clockwise_90\",mode:\"exact\"}]";
     private static final BlockPos LV2_ANCHOR = BlockPos.ZERO;
@@ -115,6 +119,27 @@ public final class PlacerScreenshots implements FabricClientGameTest {
         stage.wait(CATALOG_TICKS);
         stage.shoot("select_screen");
         closeScreen(stage);
+        // 再按译名搜一次：Brewing 的三座药炉显示成中文名，没有译名的结构搜不到。
+        context.setScreen(() -> new SelectScreen(HeldBlueprint.of(Minecraft.getInstance().player).orElseThrow()));
+        stage.wait(CATALOG_TICKS);
+        context.runOnClient(client -> focusSearch(client.gui.screen()));
+        context.getInput().typeChars(NAME_SEARCH);
+        stage.wait(CATALOG_TICKS);
+        context.runOnClient(client -> requireRows(client.gui.screen(), NAMED_FURNACES));
+        stage.shoot("select_screen_names");
+        closeScreen(stage);
+    }
+
+    private static void requireRows(Screen screen, int expected) {
+        for (GuiEventListener child : screen.children()) {
+            if (child instanceof ObjectSelectionList<?> list) {
+                if (list.children().size() != expected) {
+                    throw new IllegalStateException("按译名搜到 " + list.children().size() + " 行，应为 " + expected);
+                }
+                return;
+            }
+        }
+        throw new IllegalStateException("选择页上没有结构列表");
     }
 
     private static void lv1Scenes(Stage stage) {

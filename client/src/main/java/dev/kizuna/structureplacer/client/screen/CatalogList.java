@@ -72,7 +72,7 @@ final class CatalogList extends ObjectSelectionList<CatalogList.Row> {
 
         Row(CatalogEntry entry) {
             this.entry = entry;
-            this.name = Component.literal(entry.id().toString());
+            this.name = PlacerText.structure(entry.id());
             this.summary = summary(entry);
         }
 

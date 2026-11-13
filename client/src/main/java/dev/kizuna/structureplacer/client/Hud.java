@@ -61,7 +61,7 @@ final class Hud implements HudElement {
             return Component.translatable("structure_placer.hud.empty");
         }
         Identifier id = data.template().get();
-        MutableComponent title = Component.literal(id.toString());
+        MutableComponent title = PlacerText.structure(id).copy();
         Optional<TemplateView> view = ClientState.template(id);
         view.ifPresent(template -> title.append(SEPARATOR).append(PlacerText.size(template.size())));
         return title.append(SEPARATOR)

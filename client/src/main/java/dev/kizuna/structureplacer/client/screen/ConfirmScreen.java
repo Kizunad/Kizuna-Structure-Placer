@@ -43,7 +43,8 @@ public final class ConfirmScreen extends PlacerScreen {
     private Optional<Component> shortage = Optional.empty();
 
     public ConfirmScreen(SurveyPayload survey) {
-        super(Component.translatable("structure_placer.confirm.title", survey.request().template().toString()));
+        super(Component.translatable("structure_placer.confirm.title",
+                PlacerText.structure(survey.request().template())));
         this.survey = survey;
         this.mode = survey.request().mode();
         this.nearby = survey.request().nearby();

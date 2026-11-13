@@ -147,7 +147,7 @@ public final class SelectScreen extends PlacerScreen {
                 .map(CatalogPayload::entries)
                 .orElse(List.of())
                 .stream()
-                .filter(entry -> entry.id().toString().toLowerCase(Locale.ROOT).contains(needle))
+                .filter(entry -> matches(entry, needle))
                 .toList();
         list.show(shown);
         list.select(keep);
@@ -199,6 +199,13 @@ public final class SelectScreen extends PlacerScreen {
         onClose();
     }
 
+    private static boolean matches(CatalogEntry entry, String needle) {
+        // 搜索同时比结构 ID 和显示出来的译名，输「药炉」或「potion」都找得到。
+        String id = entry.id().toString().toLowerCase(Locale.ROOT);
+        String name = PlacerText.structure(entry.id()).getString().toLowerCase(Locale.ROOT);
+        return id.contains(needle) || name.contains(needle);
+    }
+
     private void extractListMessage(GuiGraphicsExtractor graphics) {
         Component message = Component.translatable("structure_placer.select.empty");
         if (ClientState.catalog().filter(payload -> payload.filter() == filter).isEmpty()) {
@@ -213,9 +220,15 @@ public final class SelectScreen extends PlacerScreen {
         int left = list.getX() + list.getWidth() + INSET;
         int width = panelRight() - INSET - left;
         int y = list.getY();
-        Component name = Component.literal(entry.id().toString());
+        Component name = PlacerText.structure(entry.id());
         graphics.textWithWordWrap(font, name, left, y, width, TEXT);
         y += font.wordWrapHeight(name, width) + GAP;
+        if (!name.getString().equals(entry.id().toString())) {
+            // 有译名时把结构 ID 另起一行：命令里要用的是 ID，同名的模组结构和存档结构也靠它分清。
+            Component id = Component.literal(entry.id().toString());
+            graphics.textWithWordWrap(font, id, left, y, width, MUTED);
+            y += font.wordWrapHeight(id, width) + GAP;
+        }
         for (Component line : facts(entry)) {
             graphics.text(font, line, left, y, MUTED, /* dropShadow */ false);
             y += font.lineHeight + GAP;

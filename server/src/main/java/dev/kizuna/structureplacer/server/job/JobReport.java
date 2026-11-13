@@ -169,8 +169,8 @@ public final class JobReport {
 
     private List<Component> lines(int limit) {
         long seconds = elapsedTicks / SharedConstants.TICKS_PER_SECOND;
-        String id = template.toString();
-        Component title = Component.translatable(reason.translationKey(), id, placed + alreadyPlaced, total, seconds);
+        Component title = Component.translatable(reason.translationKey(), PlacerText.structure(template),
+                placed + alreadyPlaced, total, seconds);
         List<Component> lines = new ArrayList<>();
         lines.add(PlacerText.prefixed(title));
         detail(lines, "missing", shortCells, list(missing.entrySet(), limit, JobReport::countEntry));
