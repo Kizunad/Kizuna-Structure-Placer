@@ -7,7 +7,8 @@
     "fabric-gametest": [
       "dev.kizuna.structureplacer.gametest.PlacementGameTest",
       "dev.kizuna.structureplacer.gametest.SourceGameTest",
-      "dev.kizuna.structureplacer.gametest.JobGameTest"
+      "dev.kizuna.structureplacer.gametest.JobGameTest",
+      "dev.kizuna.structureplacer.gametest.RecipeUnlockGameTest"
     ]
   },
   "depends": {
