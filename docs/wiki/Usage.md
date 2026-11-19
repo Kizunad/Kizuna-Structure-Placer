@@ -27,7 +27,7 @@
 
 **结构的名字**：选择页、手持蓝图时的 HUD、确认页、进度页和聊天里的结果，都先找语言键
 `structure.<命名空间>.<路径>`（路径里的 `/` 写成 `.`），找不到就显示结构 ID 原文。
-提供结构的模组或资源包在自己的语言文件里写这个键即可，例如 Brewing 的 `structure.meridian_brewing.potion-lv1` 是「一阶药炉」。
+提供结构的模组或资源包在自己的语言文件里写这个键即可，例如 Brewing 的 `structure.meridian_brewing.cauldron-v2-lv1` 是「一阶药炉」。
 有译名时，选择页右侧另起一行写结构 ID；搜索同时比译名和 ID。命令里用的始终是结构 ID。
 
 ## 确认页
