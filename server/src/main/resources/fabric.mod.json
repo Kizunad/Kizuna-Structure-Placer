@@ -3,7 +3,13 @@
   "id": "structure_placer",
   "version": "${version}",
   "name": "Kizuna Structure Placer",
-  "description": "Places vanilla structure NBT in survival, taking blocks from the inventory, BS3D containers and nearby chests.",
+  "contact": {
+    "homepage": "https://github.com/Kizunad/Kizuna-Structure-Placer",
+    "sources": "https://github.com/Kizunad/Kizuna-Structure-Placer",
+    "issues": "https://github.com/Kizunad/Kizuna-Structure-Placer/issues"
+  },
+  "icon": "assets/structure_placer/icon.png",
+  "description": "Place a saved structure from a blueprint using blocks from your inventory, worn bags and nearby containers.\n手持蓝图放置保存的结构，所需方块取自物品栏、随身背包和附近容器。",
   "environment": "server",
   "authors": [
     "Kizunad"
@@ -19,7 +25,7 @@
     "minecraft": "26.2",
     "fabricloader": ">=0.20.1",
     "fabric-api": ">=0.161.0+26.2",
-    "backpack_storage_3d": "0.1.0-SNAPSHOT"
+    "backpack_storage_3d": "0.1.0"
   },
   "mixins": [
     "structure_placer.mixins.json"
