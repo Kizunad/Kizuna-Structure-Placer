@@ -17,6 +17,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Checkbox;
 import net.minecraft.client.gui.components.CycleButton;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 
@@ -41,13 +42,21 @@ public final class ConfirmScreen extends PlacerScreen {
     private Button startButton;
     private List<Component> footer = List.of();
     private Optional<Component> shortage = Optional.empty();
+    private final Optional<Screen> parent;
 
-    public ConfirmScreen(SurveyPayload survey) {
+    /** parent：弹出前开着的页面（如 Axiom 快速放置），关掉确认页时回到它；没有就回到游戏画面。 */
+    public ConfirmScreen(SurveyPayload survey, Optional<Screen> parent) {
         super(Component.translatable("structure_placer.confirm.title",
                 PlacerText.structure(survey.request().template())));
+        this.parent = parent;
         this.survey = survey;
         this.mode = survey.request().mode();
         this.nearby = survey.request().nearby();
+    }
+
+    @Override
+    public void onClose() {
+        minecraft.gui.setScreen(parent.orElse(null));
     }
 
     /** 新的预检结果；换模式或来源后用它重画。 */

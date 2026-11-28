@@ -107,6 +107,7 @@
   "structure_placer.hud.aim": "对准一个方块来摆放结构",
   "structure_placer.hud.elsewhere": "锁定的位置在别的维度",
   "structure_placer.hud.surveying": "正在清点材料……",
+  "structure_placer.hud.survey_ready": "材料清点好了：先关掉当前界面，再右键蓝图查看",
   "structure_placer.hud.locked_rotation": "锁定中不能转向，Shift+右键可解除锁定",
   "structure_placer.hud.progress": "放置中 %s/%s",
   "structure_placer.hud.locked": "锁定在 %s，还差 %s 格，右键继续",

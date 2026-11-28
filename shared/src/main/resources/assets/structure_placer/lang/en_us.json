@@ -107,6 +107,7 @@
   "structure_placer.hud.aim": "Aim at a block to position the structure",
   "structure_placer.hud.elsewhere": "The locked position is in another dimension",
   "structure_placer.hud.surveying": "Checking materials…",
+  "structure_placer.hud.survey_ready": "Materials counted: close this screen, then use the blueprint again",
   "structure_placer.hud.locked_rotation": "Locked; Shift + right-click to unlock before rotating",
   "structure_placer.hud.progress": "Placing %s/%s",
   "structure_placer.hud.locked": "Locked at %s, %s cells left, right-click to continue",
