@@ -1,0 +1,773 @@
+{
+  "title": "structure_placer.demo.title",
+  "camera": {
+    "yaw": 28,
+    "pitch": 30,
+    "zoom": 1.0,
+    "focus": [
+      4.0,
+      1.2,
+      2.5
+    ]
+  },
+  "blocks": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        0,
+        0,
+        1
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        0,
+        0,
+        2
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        0,
+        0,
+        3
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        0,
+        0,
+        4
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        1,
+        0,
+        0
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        1,
+        0,
+        1
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        1,
+        0,
+        2
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        1,
+        0,
+        3
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        1,
+        0,
+        4
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        2,
+        0,
+        0
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        2,
+        0,
+        1
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        2,
+        0,
+        2
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        2,
+        0,
+        3
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        2,
+        0,
+        4
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        3,
+        0,
+        0
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        3,
+        0,
+        1
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        3,
+        0,
+        2
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        3,
+        0,
+        3
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        3,
+        0,
+        4
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        4,
+        0,
+        0
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        4,
+        0,
+        1
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        4,
+        0,
+        2
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        4,
+        0,
+        3
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        4,
+        0,
+        4
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        5,
+        0,
+        0
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        5,
+        0,
+        1
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        5,
+        0,
+        2
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        5,
+        0,
+        3
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        5,
+        0,
+        4
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        6,
+        0,
+        0
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        6,
+        0,
+        1
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        6,
+        0,
+        2
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        6,
+        0,
+        3
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        6,
+        0,
+        4
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        7,
+        0,
+        0
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        7,
+        0,
+        1
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        7,
+        0,
+        2
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        7,
+        0,
+        3
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        7,
+        0,
+        4
+      ],
+      "state": "minecraft:grass_block"
+    },
+    {
+      "at": [
+        1,
+        1,
+        4
+      ],
+      "state": "minecraft:chest[facing=north]"
+    },
+    {
+      "at": [
+        5,
+        1,
+        3
+      ],
+      "state": "minecraft:oak_log"
+    }
+  ],
+  "actors": [
+    {
+      "id": "hero",
+      "type": "player",
+      "at": [
+        1.5,
+        1,
+        2.5
+      ],
+      "yaw": -90,
+      "main_hand": "structure_placer:blueprint"
+    }
+  ],
+  "steps": [
+    {
+      "text": "structure_placer.demo.step.select",
+      "ticks": 50,
+      "actions": [
+        {
+          "do": "key",
+          "key": "key.sneak",
+          "label": "structure_placer.demo.label.sneak",
+          "press_at": 0.3
+        },
+        {
+          "do": "key",
+          "key": "key.use",
+          "label": "structure_placer.demo.label.open",
+          "press_at": 0.5
+        }
+      ],
+      "detail": "structure_placer.demo.step.select.detail"
+    },
+    {
+      "text": "structure_placer.demo.step.aim",
+      "ticks": 60,
+      "actions": [
+        {
+          "do": "highlight",
+          "box": [
+            4,
+            1,
+            1,
+            6,
+            1,
+            2
+          ],
+          "tone": "place",
+          "label": "structure_placer.demo.label.ghost",
+          "from": 0.15
+        }
+      ],
+      "detail": "structure_placer.demo.step.aim.detail"
+    },
+    {
+      "text": "structure_placer.demo.step.rotate",
+      "ticks": 60,
+      "actions": [
+        {
+          "do": "highlight",
+          "box": [
+            4,
+            1,
+            1,
+            6,
+            1,
+            2
+          ],
+          "tone": "place",
+          "label": "structure_placer.demo.label.ghost",
+          "from": 0,
+          "to": 0.45
+        },
+        {
+          "do": "key",
+          "key": "key.structure_placer.rotate",
+          "label": "structure_placer.demo.label.rotate",
+          "press_at": 0.45
+        },
+        {
+          "do": "highlight",
+          "box": [
+            4,
+            1,
+            1,
+            5,
+            1,
+            3
+          ],
+          "tone": "place",
+          "label": "structure_placer.demo.label.ghost",
+          "keep": true,
+          "from": 0.45
+        },
+        {
+          "do": "highlight",
+          "box": [
+            5,
+            1,
+            3,
+            5,
+            1,
+            3
+          ],
+          "tone": "wrong",
+          "label": "structure_placer.demo.label.blocked",
+          "keep": true,
+          "from": 0.6
+        }
+      ],
+      "detail": "structure_placer.demo.step.rotate.detail"
+    },
+    {
+      "text": "structure_placer.demo.step.survey",
+      "ticks": 70,
+      "actions": [
+        {
+          "do": "key",
+          "key": "key.use",
+          "label": "structure_placer.demo.label.survey",
+          "press_at": 0.2
+        },
+        {
+          "do": "highlight",
+          "box": [
+            1,
+            1,
+            2,
+            1,
+            2,
+            2
+          ],
+          "tone": "note",
+          "label": "structure_placer.demo.label.carried",
+          "from": 0.3
+        },
+        {
+          "do": "highlight",
+          "box": [
+            1,
+            1,
+            4,
+            1,
+            1,
+            4
+          ],
+          "tone": "note",
+          "label": "structure_placer.demo.label.nearby",
+          "from": 0.5
+        }
+      ],
+      "detail": "structure_placer.demo.step.survey.detail"
+    },
+    {
+      "text": "structure_placer.demo.step.place",
+      "ticks": 100,
+      "actions": [
+        {
+          "do": "clear"
+        },
+        {
+          "do": "highlight",
+          "box": [
+            4,
+            1,
+            1,
+            5,
+            1,
+            3
+          ],
+          "tone": "place",
+          "keep": true
+        },
+        {
+          "do": "item",
+          "item": "minecraft:stone_bricks",
+          "path": [
+            [
+              1.5,
+              2.2,
+              2.5
+            ],
+            [
+              4.5,
+              1.5,
+              1.5
+            ]
+          ],
+          "arc": 1.2,
+          "size": 0.5,
+          "from": 0.1,
+          "to": 0.25
+        },
+        {
+          "do": "block",
+          "at": [
+            4,
+            1,
+            1
+          ],
+          "state": "minecraft:stone_bricks",
+          "from": 0.25
+        },
+        {
+          "do": "item",
+          "item": "minecraft:stone_bricks",
+          "path": [
+            [
+              1.5,
+              2.2,
+              2.5
+            ],
+            [
+              5.5,
+              1.5,
+              1.5
+            ]
+          ],
+          "arc": 1.2,
+          "size": 0.5,
+          "from": 0.3,
+          "to": 0.45
+        },
+        {
+          "do": "block",
+          "at": [
+            5,
+            1,
+            1
+          ],
+          "state": "minecraft:stone_bricks",
+          "from": 0.45
+        },
+        {
+          "do": "item",
+          "item": "minecraft:stone_bricks",
+          "path": [
+            [
+              1.5,
+              2.0,
+              4.5
+            ],
+            [
+              4.5,
+              1.5,
+              2.5
+            ]
+          ],
+          "arc": 1.2,
+          "size": 0.5,
+          "from": 0.5,
+          "to": 0.65
+        },
+        {
+          "do": "block",
+          "at": [
+            4,
+            1,
+            2
+          ],
+          "state": "minecraft:stone_bricks",
+          "from": 0.65
+        },
+        {
+          "do": "item",
+          "item": "minecraft:campfire",
+          "path": [
+            [
+              1.5,
+              2.0,
+              4.5
+            ],
+            [
+              5.5,
+              1.5,
+              2.5
+            ]
+          ],
+          "arc": 1.2,
+          "size": 0.5,
+          "from": 0.7,
+          "to": 0.85
+        },
+        {
+          "do": "block",
+          "at": [
+            5,
+            1,
+            2
+          ],
+          "state": "minecraft:campfire[lit=true]",
+          "from": 0.85
+        }
+      ],
+      "detail": "structure_placer.demo.step.place.detail"
+    },
+    {
+      "text": "structure_placer.demo.step.left",
+      "ticks": 70,
+      "actions": [
+        {
+          "do": "clear"
+        },
+        {
+          "do": "highlight",
+          "box": [
+            5,
+            1,
+            3,
+            5,
+            1,
+            3
+          ],
+          "tone": "wrong",
+          "label": "structure_placer.demo.label.blocked",
+          "keep": true
+        },
+        {
+          "do": "highlight",
+          "box": [
+            4,
+            1,
+            3,
+            4,
+            1,
+            3
+          ],
+          "tone": "note",
+          "label": "structure_placer.demo.label.missing",
+          "keep": true,
+          "from": 0.3
+        }
+      ],
+      "detail": "structure_placer.demo.step.left.detail"
+    },
+    {
+      "text": "structure_placer.demo.step.resume",
+      "ticks": 90,
+      "actions": [
+        {
+          "do": "clear"
+        },
+        {
+          "do": "block",
+          "at": [
+            5,
+            1,
+            3
+          ],
+          "state": "minecraft:air",
+          "from": 0.15
+        },
+        {
+          "do": "key",
+          "key": "key.use",
+          "label": "structure_placer.demo.label.resume",
+          "press_at": 0.35
+        },
+        {
+          "do": "item",
+          "item": "minecraft:stone_bricks",
+          "path": [
+            [
+              1.5,
+              2.2,
+              2.5
+            ],
+            [
+              4.5,
+              1.5,
+              3.5
+            ]
+          ],
+          "arc": 1.2,
+          "size": 0.5,
+          "from": 0.45,
+          "to": 0.6
+        },
+        {
+          "do": "block",
+          "at": [
+            4,
+            1,
+            3
+          ],
+          "state": "minecraft:stone_bricks",
+          "from": 0.6
+        },
+        {
+          "do": "item",
+          "item": "minecraft:stone_bricks",
+          "path": [
+            [
+              1.5,
+              2.2,
+              2.5
+            ],
+            [
+              5.5,
+              1.5,
+              3.5
+            ]
+          ],
+          "arc": 1.2,
+          "size": 0.5,
+          "from": 0.6,
+          "to": 0.75
+        },
+        {
+          "do": "block",
+          "at": [
+            5,
+            1,
+            3
+          ],
+          "state": "minecraft:stone_bricks",
+          "from": 0.75
+        }
+      ],
+      "detail": "structure_placer.demo.step.resume.detail"
+    }
+  ]
+}

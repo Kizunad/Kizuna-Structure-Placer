@@ -1,5 +1,8 @@
 package dev.kizuna.structureplacer.clienttest;
 
+import dev.kizuna.inventoryui.client.scene.SceneRenderer;
+import dev.kizuna.inventoryui.client.scene.SceneScreen;
+import dev.kizuna.inventoryui.client.scene.SceneView;
 import dev.kizuna.structureplacer.client.HeldBlueprint;
 import dev.kizuna.structureplacer.client.screen.SelectScreen;
 import java.io.IOException;
@@ -26,7 +29,7 @@ import net.minecraft.world.phys.Vec3;
 import org.lwjgl.glfw.GLFW;
 
 /**
- * 规格 §12.4：在真实客户端里拍选择页、虚影、确认页、聊天里的结果，以及放好的 lv1、lv2。
+ * 规格 §12.4：在真实客户端里拍选择页、选择页上「怎么用」的立体示范、虚影、确认页、聊天里的结果，以及放好的 lv1、lv2。
  * 整套模组都装着（含 Brewing），lv1 的铜釜、lv2 的铁炉和巫釜是真方块。
  * 截图写到运行目录的 {@code screenshots/}，文件名即场景名；这里只摆场景和拍照，不比对像素。
  */
@@ -39,8 +42,8 @@ public final class PlacerScreenshots implements FabricClientGameTest {
     private static final String SAVED_FILE = "minecraft/structure/potion-lv2.nbt";
     private static final String BUNDLED_LV2 = "/data/structure_placer_test/structure/potion-lv2.nbt";
     private static final String SEARCH = "potion";
-    /** Brewing 给三座药炉起的译名里都有这两个字；按译名搜只该剩下它们三个。 */
-    private static final String NAME_SEARCH = "药";
+    /** Brewing 给三座炉起的译名（一阶药炉、二阶药炉、三阶自动锅炉）里都有这个字；按译名搜只该剩下它们三个。 */
+    private static final String NAME_SEARCH = "炉";
     private static final int NAMED_FURNACES = 3;
     private static final String BLUEPRINT = "structure_placer:blueprint[structure_placer:blueprint="
             + "{template:\"" + LV2 + "\",rotation:\"clockwise_90\",mode:\"exact\"}]";
@@ -61,6 +64,14 @@ public final class PlacerScreenshots implements FabricClientGameTest {
     private static final int CATALOG_TICKS = 20;
     private static final int PLACE_TICKS = 80;
     private static final int CHAT_TICKS = 5;
+    /** 示范从头放到尾约 25 秒，按自己的钟走；每隔这么多刻拍一张，拍到它放完，拼起来就是动图。最多拍这么多张。 */
+    private static final int DEMO_FRAME_TICKS = 10;
+    private static final int DEMO_FRAMES = 160;
+    /** 示范里一共七步；场景开场是 40 块草地、一个箱子、一段挡路的原木，人只有一个。 */
+    private static final int DEMO_STEPS = 7;
+    private static final int DEMO_OPENING_BLOCKS = 42;
+    private static final int DEMO_ACTORS = 1;
+    private static final int DEMO_PLACED_BLOCKS = 5;
     /** 缺一部分的料：lv2 要砖 53、台阶 36、楼梯 48，墙和巫釜一个不给。 */
     private static final List<String> PARTIAL_LV2 = List.of(
             "polished_blackstone_bricks 30", "polished_blackstone_brick_slab 12", "polished_blackstone_stairs 20",
@@ -119,7 +130,8 @@ public final class PlacerScreenshots implements FabricClientGameTest {
         stage.wait(CATALOG_TICKS);
         stage.shoot("select_screen");
         closeScreen(stage);
-        // 再按译名搜一次：Brewing 的三座药炉显示成中文名，没有译名的结构搜不到。
+        usageDemo(stage);
+        // 再按译名搜一次：Brewing 的三座炉显示成中文名，没有译名的结构搜不到。
         context.setScreen(() -> new SelectScreen(HeldBlueprint.of(Minecraft.getInstance().player).orElseThrow()));
         stage.wait(CATALOG_TICKS);
         context.runOnClient(client -> focusSearch(client.gui.screen()));
@@ -128,6 +140,73 @@ public final class PlacerScreenshots implements FabricClientGameTest {
         context.runOnClient(client -> requireRows(client.gui.screen(), NAMED_FURNACES));
         stage.shoot("select_screen_names");
         closeScreen(stage);
+    }
+
+    private static void usageDemo(Stage stage) {
+        // 选择页上按「怎么用」：示范单独开一屏。从头到尾隔一会儿拍一张，放完关掉，应该回到选择页。
+        ClientGameTestContext context = stage.context();
+        context.setScreen(() -> new SelectScreen(HeldBlueprint.of(Minecraft.getInstance().player).orElseThrow()));
+        stage.wait(CATALOG_TICKS);
+        context.runOnClient(client -> focusButton(client.gui.screen(), SelectScreen.USAGE_KEY));
+        context.getInput().pressKey(GLFW.GLFW_KEY_ENTER);
+        stage.settle();
+        context.runOnClient(client -> requireDemoOpened(client.gui.screen()));
+        for (int frame = 0; frame < DEMO_FRAMES && !demoFinished(context); frame++) {
+            stage.shoot(String.format("usage_demo_%03d", frame));
+            stage.wait(DEMO_FRAME_TICKS);
+        }
+        context.runOnClient(client -> requireDemoFinished(client.gui.screen()));
+        context.getInput().pressKey(GLFW.GLFW_KEY_ESCAPE);
+        stage.settle();
+        context.runOnClient(client -> {
+            if (!(client.gui.screen() instanceof SelectScreen)) {
+                throw new IllegalStateException("关掉示范没有回到选择页：" + client.gui.screen());
+            }
+        });
+        closeScreen(stage);
+    }
+
+    private static boolean demoFinished(ClientGameTestContext context) {
+        return context.computeOnClient(client -> client.gui.screen() instanceof SceneScreen demo
+                && demo.pane().view().timeline().finished());
+    }
+
+    private static void requireDemoOpened(Screen screen) {
+        if (!(screen instanceof SceneScreen demo)) {
+            throw new IllegalStateException("按「怎么用」没有打开示范：" + screen);
+        }
+        SceneView view = demo.pane().view();
+        SceneRenderer.Shot shot = view.lastShot()
+                .orElseThrow(() -> new IllegalStateException("示范一帧都没画"));
+        if (view.timeline().stepCount() != DEMO_STEPS) {
+            throw new IllegalStateException("示范有 " + view.timeline().stepCount() + " 步，应为 " + DEMO_STEPS);
+        }
+        // 开场只有地面、箱子和挡路的原木；结构要到「开始放置」那一步才一格一格出现。
+        int blocks = shot.mesh().blockCount();
+        if (blocks != DEMO_OPENING_BLOCKS || view.actorCount() != DEMO_ACTORS) {
+            throw new IllegalStateException("示范开场有 " + blocks + " 块、" + view.actorCount() + " 个人，应为 "
+                    + DEMO_OPENING_BLOCKS + " 块、" + DEMO_ACTORS + " 个人");
+        }
+        // 测试里玩家就站在示范小人的坐标附近，原版会给它画名牌；示范里不该有。
+        if (shot.actors().stream().anyMatch(actor -> actor.state().nameTag != null)) {
+            throw new IllegalStateException("示范里的人头上带着名牌");
+        }
+    }
+
+    private static void requireDemoFinished(Screen screen) {
+        if (!(screen instanceof SceneScreen demo)) {
+            throw new IllegalStateException("示范放到一半被换成了别的界面：" + screen);
+        }
+        SceneView view = demo.pane().view();
+        if (!view.timeline().finished()) {
+            throw new IllegalStateException("拍完整段以后示范还没放完，停在第 " + (view.timeline().step() + 1) + " 步");
+        }
+        // 放完以后挡路的原木换成了石砖，另外五格也都放上了：比开场多五块。
+        SceneRenderer.Shot shot = view.lastShot().orElseThrow();
+        int placed = shot.mesh().blockCount() - DEMO_OPENING_BLOCKS;
+        if (placed != DEMO_PLACED_BLOCKS) {
+            throw new IllegalStateException("示范放完多了 " + placed + " 块，应为 " + DEMO_PLACED_BLOCKS);
+        }
     }
 
     private static void requireRows(Screen screen, int expected) {

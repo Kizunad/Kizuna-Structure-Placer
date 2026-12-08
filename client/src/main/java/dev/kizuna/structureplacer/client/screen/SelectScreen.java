@@ -1,8 +1,10 @@
 package dev.kizuna.structureplacer.client.screen;
 
+import dev.kizuna.inventoryui.client.scene.SceneScreen;
 import dev.kizuna.structureplacer.client.ClientState;
 import dev.kizuna.structureplacer.client.HeldBlueprint;
 import dev.kizuna.structureplacer.shared.MatchMode;
+import dev.kizuna.structureplacer.shared.PlacerIds;
 import dev.kizuna.structureplacer.shared.PlacerText;
 import dev.kizuna.structureplacer.shared.TemplateView;
 import dev.kizuna.structureplacer.shared.net.CatalogEntry;
@@ -27,9 +29,14 @@ import net.minecraft.world.item.Items;
 
 /**
  * Shift+右键蓝图打开：左边是服务端给的结构列表（可搜索、可切换来源），右边是选中结构的尺寸和主要材料。
- * 底下选模式、解除锁定、选定。列表和结构内容都向服务端要，到货后由客户端入口通知本页。
+ * 底下选模式、解除锁定、选定；搜索那一行最右边的「怎么用」放一段立体示范，从拿蓝图讲到补料接着放。
+ * 列表和结构内容都向服务端要，到货后由客户端入口通知本页。
  */
 public final class SelectScreen extends PlacerScreen {
+    /** 「怎么用」放的那段示范。 */
+    public static final Identifier USAGE_SCENE = PlacerIds.id("usage");
+    /** 「怎么用」按钮上的字，测试按这个键找按钮。 */
+    public static final String USAGE_KEY = "structure_placer.demo.open";
     private static final int SEARCH_MAX_LENGTH = 128;
     private static final int FILTER_WIDTH = 130;
     private static final int SMALL_BUTTON_WIDTH = 50;
@@ -94,7 +101,8 @@ public final class SelectScreen extends PlacerScreen {
 
     private void addSearchRow() {
         int row = firstRow();
-        int filterLeft = panelRight() - INSET - SMALL_BUTTON_WIDTH - GAP - FILTER_WIDTH;
+        int usageLeft = panelRight() - INSET - SMALL_BUTTON_WIDTH;
+        int filterLeft = usageLeft - GAP - SMALL_BUTTON_WIDTH - GAP - FILTER_WIDTH;
         Component searchLabel = Component.translatable("structure_placer.select.search");
         EditBox search = new EditBox(font, contentLeft(), row, filterLeft - GAP - contentLeft(), BUTTON_HEIGHT,
                 searchLabel);
@@ -113,6 +121,11 @@ public final class SelectScreen extends PlacerScreen {
                 .bounds(filterLeft + FILTER_WIDTH + GAP, row, SMALL_BUTTON_WIDTH, BUTTON_HEIGHT)
                 .build();
         addRenderableWidget(refresh);
+        // 看完示范回到本页：搜索词、来源和选中的结构都是本页自己记着的，回来还在。
+        Button usage = Button.builder(Component.translatable(USAGE_KEY), button -> SceneScreen.open(USAGE_SCENE))
+                .bounds(usageLeft, row, SMALL_BUTTON_WIDTH, BUTTON_HEIGHT)
+                .build();
+        addRenderableWidget(usage);
     }
 
     private void addBottomRow() {
