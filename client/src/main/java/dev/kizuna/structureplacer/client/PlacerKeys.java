@@ -3,6 +3,7 @@ package dev.kizuna.structureplacer.client;
 import com.mojang.blaze3d.platform.InputConstants;
 import dev.kizuna.structureplacer.shared.MatchMode;
 import dev.kizuna.structureplacer.shared.PlacerIds;
+import dev.kizuna.structureplacer.shared.PlacerKeyDefaults;
 import dev.kizuna.structureplacer.shared.PlacerText;
 import java.util.Optional;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
@@ -10,18 +11,17 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.Rotation;
-import org.lwjgl.glfw.GLFW;
 
 /**
- * G 转向（Shift+G 反转）、H 换模式。归在控制设置的「结构放置器」分类下，可以改键。
- * 默认键避开原版和本工作区已占用的键（Combat-UI 的 R、V，BS3D 的 B，Inventory UI 的 I）。
+ * J 转向（Shift+J 反转）、H 换模式。归在控制设置的「结构放置器」分类下，可以改键。
+ * 缺省键码在 {@link PlacerKeyDefaults}，那里写着避开了哪些键。
  */
 final class PlacerKeys {
     private static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(PlacerIds.id("main"));
     static final KeyMapping ROTATE = new KeyMapping("key.structure_placer.rotate", InputConstants.Type.KEYSYM,
-            GLFW.GLFW_KEY_G, CATEGORY);
+            PlacerKeyDefaults.ROTATE, CATEGORY);
     static final KeyMapping MODE = new KeyMapping("key.structure_placer.mode", InputConstants.Type.KEYSYM,
-            GLFW.GLFW_KEY_H, CATEGORY);
+            PlacerKeyDefaults.MODE, CATEGORY);
 
     private PlacerKeys() {}
 
