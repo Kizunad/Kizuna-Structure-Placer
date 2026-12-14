@@ -33,7 +33,8 @@ public final class StructurePlacerClient implements ClientModInitializer {
         BlueprintHooks.install(new BlueprintActions());
         ClientTickEvents.END_CLIENT_TICK.register(StructurePlacerClient::tick);
         ClientPlayConnectionEvents.JOIN.register((handler, sender, minecraft) -> ClientConfig.reload());
-        ClientPlayConnectionEvents.DISCONNECT.register((handler, minecraft) -> ClientState.clear());
+        // 断线回调从网络线程来，换到客户端主线程再清。
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, minecraft) -> minecraft.execute(() -> ClientState.clear()));
         registerReceivers();
     }
 
